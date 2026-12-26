@@ -86,25 +86,30 @@
       <!-- 2. Explore View -->
       <section id="view-explore" class="view view-explore" aria-label="探索字卡">
         <div class="play-stage explore-stage">
-          <button id="explore-symbol-card" class="symbol-hero-card" type="button" aria-label="點擊唸出注音符號">
+          <div id="explore-symbol-card" class="symbol-hero-card" role="button" tabindex="0" aria-label="點擊唸出注音符號">
             <div class="card-meta-row">
-              <span id="explore-type-badge" class="type-badge">聲母</span>
+              <button id="btn-symbol-picker" class="picker-trigger-btn" type="button" aria-label="開啟注音總覽快速選字">
+                <span id="explore-type-badge">聲母</span>
+                <span aria-hidden="true">▾</span>
+              </button>
               <span id="explore-card-stars" class="card-stars" aria-label="已獲得星星">☆☆☆</span>
             </div>
             <div id="explore-symbol-char" class="big-zhuyin">ㄅ</div>
             <div id="explore-mouth-tip" class="mouth-tip">雙唇輕輕閉起來，再輕輕張開啵一聲</div>
-          </button>
+          </div>
 
           <div id="explore-words-row" class="words-row"></div>
         </div>
 
         <div class="control-dock explore-dock">
-          <button id="btn-explore-prev" class="nav-circle-btn" type="button" aria-label="上一個符號">◀</button>
           <button id="btn-explore-speak" class="speaker-btn" type="button" aria-label="再聽一次">
             <span class="speaker-icon" aria-hidden="true">🔊</span>
             <span class="speaker-label">唸給我聽</span>
           </button>
-          <button id="btn-explore-next" class="nav-circle-btn" type="button" aria-label="下一個符號">▶</button>
+          <div class="explore-nav-pair">
+            <button id="btn-explore-prev" class="nav-circle-btn" type="button" aria-label="上一個符號">◀</button>
+            <button id="btn-explore-next" class="nav-circle-btn" type="button" aria-label="下一個符號">▶</button>
+          </div>
         </div>
       </section>
 
@@ -255,6 +260,17 @@
           </p>
         </div>
       </div>
+    </div>
+  </div>
+
+  <!-- Explore Quick Symbol Picker Modal -->
+  <div id="symbol-picker-modal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="picker-title">
+    <div class="modal-card settings-card">
+      <div class="settings-header">
+        <h2 id="picker-title">⭐ 注音總覽與星星牆</h2>
+        <button id="btn-picker-close" class="close-x-btn" type="button" aria-label="關閉注音總覽">✕</button>
+      </div>
+      <div id="symbol-picker-grid" class="symbol-picker-grid"></div>
     </div>
   </div>
 

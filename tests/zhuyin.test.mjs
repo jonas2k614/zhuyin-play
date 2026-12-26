@@ -154,3 +154,18 @@ test('all 127 hybrid audio MP3 files exist and are non-empty', () => {
   }
 });
 
+test('createListeningRound prioritizes unmastered symbols with wrongCount > 0', () => {
+  const progress = {
+    zy_01: { stars: 3, correctCount: 6, wrongCount: 0 },
+    zy_02: { stars: 3, correctCount: 6, wrongCount: 0 },
+    zy_03: { stars: 0, correctCount: 0, wrongCount: 4 },
+    zy_04: { stars: 1, correctCount: 2, wrongCount: 2 },
+  };
+  const round = createListeningRound(db.symbols, 1, 5, Math.random, progress);
+  const targetIds = new Set(round.map((q) => q.target.id));
+  assert.ok(targetIds.has('zy_03'), 'Expected weak symbol zy_03 to be prioritized');
+  assert.ok(targetIds.has('zy_04'), 'Expected weak symbol zy_04 to be prioritized');
+  assert.ok(!targetIds.has('zy_01'), 'Expected mastered symbol zy_01 to be deprioritized when unmastered exist');
+});
+
+

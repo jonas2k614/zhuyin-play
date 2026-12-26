@@ -9,8 +9,9 @@ import { SynthAudio } from './engine/synth.js';
  * Uses a monotonic playToken to guarantee zero overlapping playback on rapid taps.
  */
 export class ZhuyinAudioEngine {
-  constructor(getSettings) {
+  constructor(getSettings, onSpeakingChange = null) {
     this.getSettings = getSettings;
+    this.onSpeakingChange = onSpeakingChange;
     this.synth = new SynthAudio(false);
     this.currentAudio = null;
     this.missingAudioFiles = new Set();
@@ -25,6 +26,12 @@ export class ZhuyinAudioEngine {
       if (typeof window.speechSynthesis.addEventListener === 'function') {
         window.speechSynthesis.addEventListener('voiceschanged', refreshVoices);
       }
+    }
+  }
+
+  notifySpeaking(active) {
+    if (typeof this.onSpeakingChange === 'function') {
+      this.onSpeakingChange(Boolean(active));
     }
   }
 
@@ -58,6 +65,7 @@ export class ZhuyinAudioEngine {
 
   stopSpeech() {
     this.playToken += 1;
+    this.notifySpeaking(false);
     if (this.currentAudio) {
       try {
         this.currentAudio.pause();
@@ -186,9 +194,14 @@ export class ZhuyinAudioEngine {
   async playAudioFileOrTts(audioPath, fallbackText) {
     this.stopSpeech();
     const token = this.playToken;
-    const played = await this.playAudioFile(audioPath, token);
-    if (played || token !== this.playToken) return played;
-    return this.speakTts(fallbackText, token);
+    this.notifySpeaking(true);
+    try {
+      const played = await this.playAudioFile(audioPath, token);
+      if (played || token !== this.playToken) return played;
+      return await this.speakTts(fallbackText, token);
+    } finally {
+      if (token === this.playToken) this.notifySpeaking(false);
+    }
   }
 
   playSymbol(symbolObj) {
@@ -200,22 +213,27 @@ export class ZhuyinAudioEngine {
     if (!symbolObj || !wordObj) return false;
     this.stopSpeech();
     const token = this.playToken;
+    this.notifySpeaking(true);
 
-    // Play official MOE symbol sound first, then clear Neural TTS word clip
-    const symPlayed = await this.playAudioFile(`./assets/audio/${symbolObj.id}.mp3`, token);
-    if (token !== this.playToken) return false;
-
-    const wordPath = `./assets/audio/${symbolObj.id}_w${wordIndex + 1}.mp3`;
-    if (symPlayed) {
-      await new Promise((r) => setTimeout(r, 140));
+    try {
+      // Play official MOE symbol sound first, then clear Neural TTS word clip
+      const symPlayed = await this.playAudioFile(`./assets/audio/${symbolObj.id}.mp3`, token);
       if (token !== this.playToken) return false;
-      const wordPlayed = await this.playAudioFile(wordPath, token);
-      if (wordPlayed || token !== this.playToken) return wordPlayed;
-      return this.speakTts(wordObj.word, token);
-    }
 
-    const hint = symbolObj.tts_hint;
-    return this.speakTts(`${hint}，${wordObj.word}的${hint}`, token);
+      const wordPath = `./assets/audio/${symbolObj.id}_w${wordIndex + 1}.mp3`;
+      if (symPlayed) {
+        await new Promise((r) => setTimeout(r, 140));
+        if (token !== this.playToken) return false;
+        const wordPlayed = await this.playAudioFile(wordPath, token);
+        if (wordPlayed || token !== this.playToken) return wordPlayed;
+        return await this.speakTts(wordObj.word, token);
+      }
+
+      const hint = symbolObj.tts_hint;
+      return await this.speakTts(`${hint}，${wordObj.word}的${hint}`, token);
+    } finally {
+      if (token === this.playToken) this.notifySpeaking(false);
+    }
   }
 
   playToneItem(family, toneItem) {

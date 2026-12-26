@@ -31,7 +31,10 @@ const TONE_SVG_PATHS = {
 class ZhuyinPlayApp {
   constructor() {
     this.store = new ProgressStore();
-    this.audio = new ZhuyinAudioEngine(() => this.store.getState().settings);
+    this.audio = new ZhuyinAudioEngine(
+      () => this.store.getState().settings,
+      (isSpeaking) => this.setSpeakingVisual(isSpeaking),
+    );
     this.particles = new ParticleSystem(document.getElementById('celebration-canvas'));
 
     this.db = null;
@@ -88,6 +91,7 @@ class ZhuyinPlayApp {
 
       // Explore
       exploreSymbolCard: document.getElementById('explore-symbol-card'),
+      btnSymbolPicker: document.getElementById('btn-symbol-picker'),
       exploreTypeBadge: document.getElementById('explore-type-badge'),
       exploreCardStars: document.getElementById('explore-card-stars'),
       exploreSymbolChar: document.getElementById('explore-symbol-char'),
@@ -96,6 +100,10 @@ class ZhuyinPlayApp {
       btnExplorePrev: document.getElementById('btn-explore-prev'),
       btnExploreNext: document.getElementById('btn-explore-next'),
       btnExploreSpeak: document.getElementById('btn-explore-speak'),
+      symbolPickerModal: document.getElementById('symbol-picker-modal'),
+      symbolPickerGrid: document.getElementById('symbol-picker-grid'),
+      btnPickerClose: document.getElementById('btn-picker-close'),
+      speakerBtns: Array.from(document.querySelectorAll('.speaker-btn')),
 
       // Quiz
       quizPromptText: document.getElementById('quiz-prompt-text'),
@@ -211,12 +219,24 @@ class ZhuyinPlayApp {
     });
 
     // Explore interactions
-    this.el.exploreSymbolCard.addEventListener('click', () => {
+    this.el.exploreSymbolCard.addEventListener('click', (e) => {
+      if (e.target.closest('#btn-symbol-picker')) return;
       const sym = this.getCurrentExploreSymbol();
       if (!sym) return;
       this.audio.unlock();
       this.audio.playTap();
       this.audio.playSymbol(sym);
+    });
+
+    this.el.btnSymbolPicker.addEventListener('click', (e) => {
+      e.stopPropagation();
+      this.audio.unlock();
+      this.audio.playTap();
+      this.openSymbolPicker();
+    });
+
+    this.el.btnPickerClose.addEventListener('click', () => {
+      this.el.symbolPickerModal.classList.add('hidden');
     });
 
     this.el.btnExploreSpeak.addEventListener('click', () => {
@@ -427,10 +447,39 @@ class ZhuyinPlayApp {
     }
   }
 
+  setSpeakingVisual(isSpeaking) {
+    if (!this.el || !this.el.speakerBtns) return;
+    this.el.speakerBtns.forEach((btn) => {
+      btn.classList.toggle('is-speaking', isSpeaking);
+    });
+  }
+
+  openSymbolPicker() {
+    const list = this.getUnlockedSymbols();
+    this.el.symbolPickerGrid.innerHTML = '';
+    list.forEach((sym, idx) => {
+      const prog = this.store.getSymbolProgress(sym.id);
+      const cell = document.createElement('button');
+      cell.type = 'button';
+      cell.className = `picker-cell ${idx === this.exploreIndex ? 'active' : ''}`;
+      cell.innerHTML =
+        `<span class="picker-cell-char">${sym.symbol}</span>` +
+        `<span class="picker-cell-stars">${'★'.repeat(prog.stars)}${'☆'.repeat(3 - prog.stars)}</span>`;
+      cell.addEventListener('click', () => {
+        this.exploreIndex = idx;
+        this.el.symbolPickerModal.classList.add('hidden');
+        this.audio.playTap();
+        this.renderExploreCard(true);
+      });
+      this.el.symbolPickerGrid.appendChild(cell);
+    });
+    this.el.symbolPickerModal.classList.remove('hidden');
+  }
+
   /* ================= 2. LISTENING QUIZ MODE ================= */
   startListeningQuiz() {
-    const level = this.store.getState().activeLevel;
-    this.quizRound = createListeningRound(this.db.symbols, level, 5);
+    const state = this.store.getState();
+    this.quizRound = createListeningRound(this.db.symbols, state.activeLevel, 5, Math.random, state.progress);
     this.quizIndex = 0;
     this.switchView('quiz');
     this.renderQuizQuestion();

@@ -69,16 +69,45 @@ export function buildListeningQuestion(allSymbols, level, target, rng = Math.ran
   };
 }
 
-export function createListeningRound(allSymbols, level, roundSize = 5, rng = Math.random) {
+export function createListeningRound(allSymbols, level, roundSize = 5, rng = Math.random, progress = null) {
   const pool = getSymbolsForLevel(allSymbols, level);
   if (pool.length === 0) return [];
 
   const chosenTargets = [];
-  while (chosenTargets.length < roundSize) {
-    const batch = shuffle(pool, rng);
-    for (const item of batch) {
-      if (chosenTargets.length >= roundSize) break;
-      chosenTargets.push(item);
+  if (progress && typeof progress === 'object') {
+    // Weakness-first adaptive buckets:
+    // 1. Symbols with wrongCount > 0 and stars < 3
+    // 2. Other unmastered symbols (stars < 3)
+    // 3. Mastered symbols (stars >= 3)
+    const needsReview = [];
+    const learning = [];
+    const mastered = [];
+    for (const sym of pool) {
+      const p = progress[sym.id];
+      const stars = p ? Number(p.stars) || 0 : 0;
+      const wrong = p ? Number(p.wrongCount) || 0 : 0;
+      if (stars >= 3) mastered.push(sym);
+      else if (wrong > 0) needsReview.push(sym);
+      else learning.push(sym);
+    }
+    const prioritized = [
+      ...shuffle(needsReview, rng),
+      ...shuffle(learning, rng),
+      ...shuffle(mastered, rng),
+    ];
+    while (chosenTargets.length < roundSize) {
+      for (const item of prioritized) {
+        if (chosenTargets.length >= roundSize) break;
+        chosenTargets.push(item);
+      }
+    }
+  } else {
+    while (chosenTargets.length < roundSize) {
+      const batch = shuffle(pool, rng);
+      for (const item of batch) {
+        if (chosenTargets.length >= roundSize) break;
+        chosenTargets.push(item);
+      }
     }
   }
 
