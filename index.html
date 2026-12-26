@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#FF9F43" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="注音小樂園" />
+  <meta name="description" content="專為 4 至 6 歲學前幼兒設計的純前端離線 PWA 注音學習遊戲" />
+  <title>注音符號小樂園</title>
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <canvas id="celebration-canvas" aria-hidden="true"></canvas>
+
+  <div id="app" class="app-shell">
+    <!-- Top Navigation Bar (~12%) -->
+    <header class="app-topbar">
+      <div class="topbar-left">
+        <button id="btn-back" class="icon-btn back-btn hidden" type="button" aria-label="返回首頁">
+          <span class="btn-emoji" aria-hidden="true">🏠</span>
+        </button>
+        <div id="home-level-pill" class="level-pill" aria-live="polite">Lv.1 基礎</div>
+      </div>
+
+      <div class="topbar-center">
+        <div id="round-progress" class="round-progress hidden" aria-label="回合進度"></div>
+        <div id="home-stars-pill" class="stars-pill" aria-label="累積星星">
+          <span aria-hidden="true">⭐</span>
+          <span id="total-stars-count">0</span>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button id="btn-parent-lock" class="icon-btn lock-btn" type="button" aria-label="家長設定（長按2秒或點擊解鎖）">
+          <svg class="hold-ring" viewBox="0 0 64 64" aria-hidden="true">
+            <circle class="hold-ring-bg" cx="32" cy="32" r="28"></circle>
+            <circle id="hold-ring-fg" class="hold-ring-fg" cx="32" cy="32" r="28"></circle>
+          </svg>
+          <span class="btn-emoji" aria-hidden="true">🔒</span>
+        </button>
+      </div>
+    </header>
+
+    <!-- Floating Toast for Back Double-Tap / Status -->
+    <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+    <!-- Main View Container -->
+    <main id="app-main" class="app-main">
+      <!-- 1. Home View -->
+      <section id="view-home" class="view view-home active" aria-label="主選單">
+        <div class="home-hero">
+          <div class="home-logo" aria-hidden="true">ㄅㄆㄇ</div>
+          <h1 class="home-title">注音符號小樂園</h1>
+          <p class="home-subtitle">點一點、聽一聽，一起快樂玩注音！</p>
+        </div>
+        <div class="mode-grid">
+          <button class="mode-card mode-explore" data-mode="explore" type="button">
+            <span class="mode-icon" aria-hidden="true">🎴</span>
+            <span class="mode-text">
+              <strong>探索字卡</strong>
+              <small>認識 37 個注音與例詞</small>
+            </span>
+          </button>
+          <button class="mode-card mode-quiz" data-mode="quiz" type="button">
+            <span class="mode-icon" aria-hidden="true">🫧</span>
+            <span class="mode-text">
+              <strong>聽音找泡泡</strong>
+              <small>聽聲音點出正確注音</small>
+            </span>
+          </button>
+          <button class="mode-card mode-tone" data-mode="tone" type="button">
+            <span class="mode-icon" aria-hidden="true">🛝</span>
+            <span class="mode-text">
+              <strong>聲調溜滑梯</strong>
+              <small>跟著小星星滑出五個聲調</small>
+            </span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 2. Explore View -->
+      <section id="view-explore" class="view view-explore" aria-label="探索字卡">
+        <div class="play-stage explore-stage">
+          <button id="explore-symbol-card" class="symbol-hero-card" type="button" aria-label="點擊唸出注音符號">
+            <div class="card-meta-row">
+              <span id="explore-type-badge" class="type-badge">聲母</span>
+              <span id="explore-card-stars" class="card-stars" aria-label="已獲得星星">☆☆☆</span>
+            </div>
+            <div id="explore-symbol-char" class="big-zhuyin">ㄅ</div>
+            <div id="explore-mouth-tip" class="mouth-tip">雙唇輕輕閉起來，再輕輕張開啵一聲</div>
+          </button>
+
+          <div id="explore-words-row" class="words-row"></div>
+        </div>
+
+        <div class="control-dock explore-dock">
+          <button id="btn-explore-prev" class="nav-circle-btn" type="button" aria-label="上一個符號">◀</button>
+          <button id="btn-explore-speak" class="speaker-btn" type="button" aria-label="再聽一次">
+            <span class="speaker-icon" aria-hidden="true">🔊</span>
+            <span class="speaker-label">唸給我聽</span>
+          </button>
+          <button id="btn-explore-next" class="nav-circle-btn" type="button" aria-label="下一個符號">▶</button>
+        </div>
+      </section>
+
+      <!-- 3. Listening Quiz View -->
+      <section id="view-quiz" class="view view-quiz" aria-label="聽音找泡泡">
+        <div class="play-stage quiz-stage">
+          <div id="quiz-prompt-banner" class="prompt-banner">
+            <span class="prompt-emoji" aria-hidden="true">👂</span>
+            <span id="quiz-prompt-text">仔細聽，找出正確的注音泡泡！</span>
+          </div>
+          <div id="quiz-bubbles" class="bubble-grid" role="group" aria-label="注音選項"></div>
+        </div>
+
+        <div class="control-dock quiz-dock">
+          <button id="btn-quiz-speak" class="speaker-btn" type="button" aria-label="再聽一次題目">
+            <span class="speaker-icon" aria-hidden="true">🔊</span>
+            <span class="speaker-label">再聽一次</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 4. Tone Ride View -->
+      <section id="view-tone" class="view view-tone" aria-label="聲調溜滑梯">
+        <div class="play-stage tone-stage">
+          <div class="tone-target-card" id="tone-target-card">
+            <span id="tone-family-badge" class="type-badge">ㄇㄚ 家族</span>
+            <div class="tone-target-body">
+              <span id="tone-target-emoji" class="tone-emoji">👩</span>
+              <div class="tone-target-info">
+                <div id="tone-target-word" class="tone-word">聽聽看是第幾聲？</div>
+                <div id="tone-target-zhuyin" class="tone-zhuyin">ㄇㄚ ？</div>
+              </div>
+            </div>
+          </div>
+          <div id="tone-tracks" class="tone-tracks-grid" role="group" aria-label="聲調滑梯軌道"></div>
+        </div>
+
+        <div class="control-dock tone-dock">
+          <button id="btn-tone-speak" class="speaker-btn" type="button" aria-label="再聽一次聲調">
+            <span class="speaker-icon" aria-hidden="true">🔊</span>
+            <span class="speaker-label">再聽一次</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- Round Complete Celebration Overlay -->
+      <div id="round-complete-overlay" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="complete-title">
+        <div class="modal-card celebration-card">
+          <div class="celebration-trophy" aria-hidden="true">🌟</div>
+          <h2 id="complete-title">太棒了！闖關成功！</h2>
+          <p id="complete-summary">你完成了 5 題挑戰！</p>
+          <div class="celebration-actions">
+            <button id="btn-play-again" class="primary-big-btn" type="button">再玩一次</button>
+            <button id="btn-complete-home" class="secondary-big-btn" type="button">回首頁</button>
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <!-- Parental Gate Math Challenge Modal -->
+  <div id="parental-gate-modal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="gate-title">
+    <div class="modal-card gate-card">
+      <h2 id="gate-title">🔒 家長驗證</h2>
+      <p class="gate-hint">請回答算術題進入設定（或直接長按右上角鎖頭 2 秒）</p>
+      <div id="gate-question" class="gate-question">7 + 5 = ?</div>
+      <div class="gate-input-row">
+        <input id="gate-answer-input" type="number" inputmode="numeric" pattern="[0-9]*" placeholder="輸入答案" aria-label="算術答案" />
+      </div>
+      <p id="gate-error" class="gate-error hidden"></p>
+      <div class="modal-actions">
+        <button id="btn-gate-cancel" class="btn-secondary" type="button">取消</button>
+        <button id="btn-gate-submit" class="btn-primary" type="button">確認解鎖</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Parent Settings Panel Modal -->
+  <div id="parent-settings-modal" class="overlay-modal hidden" role="dialog" aria-modal="true" aria-labelledby="settings-title">
+    <div class="modal-card settings-card">
+      <div class="settings-header">
+        <h2 id="settings-title">⚙️ 家長設定面板</h2>
+        <button id="btn-settings-close" class="close-x-btn" type="button" aria-label="關閉設定">✕</button>
+      </div>
+
+      <div class="settings-scroll">
+        <div class="setting-group">
+          <label class="setting-label">學習難度分級（依年齡）</label>
+          <div class="level-radio-group" role="radiogroup" aria-label="學習難度">
+            <button class="level-opt-btn" data-level="1" type="button">Lv.1（4歲・12音・3選項）</button>
+            <button class="level-opt-btn" data-level="2" type="button">Lv.2（4.5–5歲・26音・4選項）</button>
+            <button class="level-opt-btn" data-level="3" type="button">Lv.3（5–6歲・全37音・易混淆音）</button>
+          </div>
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="setting-speech-rate">
+            語音語速：<strong id="speech-rate-val">0.85x</strong>
+          </label>
+          <input id="setting-speech-rate" type="range" min="0.6" max="1.1" step="0.05" value="0.85" />
+        </div>
+
+        <div class="setting-group">
+          <label class="setting-label" for="setting-cooldown">
+            防誤觸點擊冷卻：<strong id="cooldown-val">700 ms</strong>
+          </label>
+          <input id="setting-cooldown" type="range" min="300" max="1200" step="100" value="700" />
+        </div>
+
+        <div class="setting-group setting-toggles">
+          <label class="toggle-row">
+            <span>互動音效（柔和木琴／慶祝聲）</span>
+            <input id="setting-sound-fx" type="checkbox" checked />
+          </label>
+          <label class="toggle-row">
+            <span>語音降級備援（Web Speech 國語朗讀）</span>
+            <input id="setting-tts-fallback" type="checkbox" checked />
+          </label>
+        </div>
+
+        <div class="setting-group backup-group">
+          <label class="setting-label">學習進度備份（換機安全網）</label>
+          <p id="settings-updated-at" class="setting-meta">最後更新：--</p>
+          <div class="backup-actions">
+            <button id="btn-export-json" class="btn-secondary" type="button">📤 匯出進度 JSON</button>
+            <label class="btn-secondary file-label">
+              📥 匯入進度 JSON
+              <input id="input-import-json" type="file" accept="application/json,.json" hidden />
+            </label>
+          </div>
+          <div id="import-preview-box" class="import-preview hidden">
+            <p id="import-preview-text"></p>
+            <div class="modal-actions">
+              <button id="btn-import-cancel" class="btn-secondary" type="button">取消</button>
+              <button id="btn-import-confirm" class="btn-primary" type="button">確認覆蓋匯入</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="setting-group danger-group">
+          <button id="btn-reset-progress" class="btn-danger" type="button">🗑️ 重置所有學習紀錄</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script type="module" src="./js/app.js"></script>
+</body>
+</html>

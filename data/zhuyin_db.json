@@ -1,0 +1,567 @@
+{
+  "schemaVersion": 1,
+  "title": "注音符號小樂園題庫",
+  "symbols": [
+    {
+      "id": "zy_01",
+      "symbol": "ㄅ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "玻",
+      "mouth_tip": "雙唇輕輕閉起來，再輕輕張開啵一聲",
+      "confusables": ["zy_02", "zy_03", "zy_05"],
+      "words": [
+        { "word": "爸爸", "zhuyin": "ㄅㄚˋ ㄅㄚ˙", "emoji": "👨", "image": "./assets/words/zy_01_1.svg" },
+        { "word": "包子", "zhuyin": "ㄅㄠ ㄗ˙", "emoji": "🥟", "image": "./assets/words/zy_01_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_02",
+      "symbol": "ㄆ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "坡",
+      "mouth_tip": "雙唇閉緊再用力吐出一口氣",
+      "confusables": ["zy_01", "zy_03", "zy_06"],
+      "words": [
+        { "word": "蘋果", "zhuyin": "ㄆㄧㄥˊ ㄍㄨㄛˇ", "emoji": "🍎", "image": "./assets/words/zy_02_1.svg" },
+        { "word": "葡萄", "zhuyin": "ㄆㄨˊ ㄊㄠˊ", "emoji": "🍇", "image": "./assets/words/zy_02_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_03",
+      "symbol": "ㄇ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "摸",
+      "mouth_tip": "雙唇閉起來，從鼻子發出溫柔的聲音",
+      "confusables": ["zy_01", "zy_02", "zy_07"],
+      "words": [
+        { "word": "媽媽", "zhuyin": "ㄇㄚ ㄇㄚ˙", "emoji": "👩", "image": "./assets/words/zy_03_1.svg" },
+        { "word": "貓咪", "zhuyin": "ㄇㄠ ㄇㄧ", "emoji": "🐱", "image": "./assets/words/zy_03_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_04",
+      "symbol": "ㄈ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "佛",
+      "mouth_tip": "上排牙齒輕輕碰住下嘴唇吹氣",
+      "confusables": ["zy_02", "zy_11", "zy_01"],
+      "words": [
+        { "word": "飛機", "zhuyin": "ㄈㄟ ㄐㄧ", "emoji": "✈️", "image": "./assets/words/zy_04_1.svg" },
+        { "word": "番茄", "zhuyin": "ㄈㄢ ㄑㄧㄝˊ", "emoji": "🍅", "image": "./assets/words/zy_04_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_05",
+      "symbol": "ㄉ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "得",
+      "mouth_tip": "舌尖輕輕頂住上牙後面再彈開",
+      "confusables": ["zy_06", "zy_07", "zy_08"],
+      "words": [
+        { "word": "大象", "zhuyin": "ㄉㄚˋ ㄒㄧㄤˋ", "emoji": "🐘", "image": "./assets/words/zy_05_1.svg" },
+        { "word": "蛋糕", "zhuyin": "ㄉㄢˋ ㄍㄠ", "emoji": "🎂", "image": "./assets/words/zy_05_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_06",
+      "symbol": "ㄊ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "特",
+      "mouth_tip": "舌尖頂住上牙齦，用力吐氣彈開",
+      "confusables": ["zy_05", "zy_07", "zy_08"],
+      "words": [
+        { "word": "兔子", "zhuyin": "ㄊㄨˋ ㄗ˙", "emoji": "🐰", "image": "./assets/words/zy_06_1.svg" },
+        { "word": "太陽", "zhuyin": "ㄊㄞˋ ㄧㄤˊ", "emoji": "☀️", "image": "./assets/words/zy_06_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_07",
+      "symbol": "ㄋ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "訥",
+      "mouth_tip": "舌尖頂住上牙齦，聲音從鼻子出來",
+      "confusables": ["zy_08", "zy_05", "zy_03"],
+      "words": [
+        { "word": "牛奶", "zhuyin": "ㄋㄧㄡˊ ㄋㄞˇ", "emoji": "🥛", "image": "./assets/words/zy_07_1.svg" },
+        { "word": "檸檬", "zhuyin": "ㄋㄧㄥˊ ㄇㄥˊ", "emoji": "🍋", "image": "./assets/words/zy_07_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_08",
+      "symbol": "ㄌ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "勒",
+      "mouth_tip": "舌尖輕拍上牙齦，氣從舌頭兩邊溜出來",
+      "confusables": ["zy_07", "zy_05", "zy_06"],
+      "words": [
+        { "word": "老虎", "zhuyin": "ㄌㄠˇ ㄏㄨˇ", "emoji": "🐯", "image": "./assets/words/zy_08_1.svg" },
+        { "word": "梨子", "zhuyin": "ㄌㄧˊ ㄗ˙", "emoji": "🍐", "image": "./assets/words/zy_08_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_09",
+      "symbol": "ㄍ",
+      "type": "initial",
+      "level": 1,
+      "tts_hint": "哥",
+      "mouth_tip": "舌根輕輕往上抬，喉嚨發出一聲哥",
+      "confusables": ["zy_10", "zy_11", "zy_05"],
+      "words": [
+        { "word": "狗狗", "zhuyin": "ㄍㄡˇ ㄍㄡˇ", "emoji": "🐶", "image": "./assets/words/zy_09_1.svg" },
+        { "word": "哥哥", "zhuyin": "ㄍㄜ ㄍㄜ˙", "emoji": "👦", "image": "./assets/words/zy_09_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_10",
+      "symbol": "ㄎ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "科",
+      "mouth_tip": "舌根往上頂住再用力送出一口氣",
+      "confusables": ["zy_09", "zy_11", "zy_06"],
+      "words": [
+        { "word": "恐龍", "zhuyin": "ㄎㄨㄥˇ ㄌㄨㄥˊ", "emoji": "🦖", "image": "./assets/words/zy_10_1.svg" },
+        { "word": "卡片", "zhuyin": "ㄎㄚˇ ㄆㄧㄢˋ", "emoji": "💌", "image": "./assets/words/zy_10_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_11",
+      "symbol": "ㄏ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "喝",
+      "mouth_tip": "嘴巴微張，像哈氣暖手一樣輕輕吐氣",
+      "confusables": ["zy_09", "zy_10", "zy_04"],
+      "words": [
+        { "word": "猴子", "zhuyin": "ㄏㄡˊ ㄗ˙", "emoji": "🐵", "image": "./assets/words/zy_11_1.svg" },
+        { "word": "花朵", "zhuyin": "ㄏㄨㄚ ㄉㄨㄛˇ", "emoji": "🌸", "image": "./assets/words/zy_11_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_12",
+      "symbol": "ㄐ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "基",
+      "mouth_tip": "嘴角往兩邊拉開笑一笑，舌面貼上顎",
+      "confusables": ["zy_13", "zy_14", "zy_19"],
+      "words": [
+        { "word": "雞蛋", "zhuyin": "ㄐㄧ ㄉㄢˋ", "emoji": "🥚", "image": "./assets/words/zy_12_1.svg" },
+        { "word": "橘子", "zhuyin": "ㄐㄩˊ ㄗ˙", "emoji": "🍊", "image": "./assets/words/zy_12_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_13",
+      "symbol": "ㄑ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "欺",
+      "mouth_tip": "嘴角拉開，舌面貼上顎再輕輕吐氣",
+      "confusables": ["zy_12", "zy_14", "zy_20"],
+      "words": [
+        { "word": "氣球", "zhuyin": "ㄑㄧˋ ㄑㄧㄡˊ", "emoji": "🎈", "image": "./assets/words/zy_13_1.svg" },
+        { "word": "企鵝", "zhuyin": "ㄑㄧˋ ㄜˊ", "emoji": "🐧", "image": "./assets/words/zy_13_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_14",
+      "symbol": "ㄒ",
+      "type": "initial",
+      "level": 2,
+      "tts_hint": "希",
+      "mouth_tip": "嘴角拉開微笑，氣從舌面縫隙吹出",
+      "confusables": ["zy_12", "zy_13", "zy_21"],
+      "words": [
+        { "word": "西瓜", "zhuyin": "ㄒㄧ ㄍㄨㄚ", "emoji": "🍉", "image": "./assets/words/zy_14_1.svg" },
+        { "word": "星星", "zhuyin": "ㄒㄧㄥ ㄒㄧㄥ˙", "emoji": "⭐", "image": "./assets/words/zy_14_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_15",
+      "symbol": "ㄓ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "知",
+      "mouth_tip": "舌尖捲起來輕頂上顎，不送氣",
+      "confusables": ["zy_19", "zy_16", "zy_17"],
+      "words": [
+        { "word": "豬豬", "zhuyin": "ㄓㄨ ㄓㄨ", "emoji": "🐷", "image": "./assets/words/zy_15_1.svg" },
+        { "word": "蜘蛛", "zhuyin": "ㄓ ㄓㄨ", "emoji": "🕷️", "image": "./assets/words/zy_15_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_16",
+      "symbol": "ㄔ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "吃",
+      "mouth_tip": "舌尖捲起來頂住上顎，用力送氣",
+      "confusables": ["zy_20", "zy_15", "zy_17"],
+      "words": [
+        { "word": "車車", "zhuyin": "ㄔㄜ ㄔㄜ", "emoji": "🚗", "image": "./assets/words/zy_16_1.svg" },
+        { "word": "吃飯", "zhuyin": "ㄔ ㄈㄢˋ", "emoji": "🍚", "image": "./assets/words/zy_16_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_17",
+      "symbol": "ㄕ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "詩",
+      "mouth_tip": "舌尖捲起來靠近上顎，吹出沙沙的氣",
+      "confusables": ["zy_21", "zy_15", "zy_16"],
+      "words": [
+        { "word": "獅子", "zhuyin": "ㄕ ㄗ˙", "emoji": "🦁", "image": "./assets/words/zy_17_1.svg" },
+        { "word": "樹葉", "zhuyin": "ㄕㄨˋ ㄧㄝˋ", "emoji": "🍃", "image": "./assets/words/zy_17_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_18",
+      "symbol": "ㄖ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "日",
+      "mouth_tip": "舌尖輕捲靠近上顎，聲帶震動發聲",
+      "confusables": ["zy_17", "zy_08", "zy_15"],
+      "words": [
+        { "word": "日曆", "zhuyin": "ㄖˋ ㄌㄧˋ", "emoji": "📅", "image": "./assets/words/zy_18_1.svg" },
+        { "word": "肉排", "zhuyin": "ㄖㄡˋ ㄆㄞˊ", "emoji": "🍖", "image": "./assets/words/zy_18_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_19",
+      "symbol": "ㄗ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "資",
+      "mouth_tip": "舌尖平放頂住上牙後面，不捲舌",
+      "confusables": ["zy_15", "zy_20", "zy_21"],
+      "words": [
+        { "word": "嘴巴", "zhuyin": "ㄗㄨㄟˇ ㄅㄚ", "emoji": "👄", "image": "./assets/words/zy_19_1.svg" },
+        { "word": "早上", "zhuyin": "ㄗㄠˇ ㄕㄤˋ", "emoji": "🌅", "image": "./assets/words/zy_19_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_20",
+      "symbol": "ㄘ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "雌",
+      "mouth_tip": "舌尖平放上牙後，用力吐出一口氣",
+      "confusables": ["zy_16", "zy_19", "zy_21"],
+      "words": [
+        { "word": "草莓", "zhuyin": "ㄘㄠˇ ㄇㄟˊ", "emoji": "🍓", "image": "./assets/words/zy_20_1.svg" },
+        { "word": "彩虹", "zhuyin": "ㄘㄞˇ ㄏㄨㄥˊ", "emoji": "🌈", "image": "./assets/words/zy_20_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_21",
+      "symbol": "ㄙ",
+      "type": "initial",
+      "level": 3,
+      "tts_hint": "思",
+      "mouth_tip": "舌尖平放靠近牙縫，像小蛇嘶嘶吹氣",
+      "confusables": ["zy_17", "zy_19", "zy_20"],
+      "words": [
+        { "word": "森林", "zhuyin": "ㄙㄣ ㄌㄧㄣˊ", "emoji": "🌲", "image": "./assets/words/zy_21_1.svg" },
+        { "word": "鬆餅", "zhuyin": "ㄙㄨㄥ ㄅㄧㄥˇ", "emoji": "🧇", "image": "./assets/words/zy_21_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_22",
+      "symbol": "ㄧ",
+      "type": "medial",
+      "level": 1,
+      "tts_hint": "衣",
+      "mouth_tip": "嘴角往左右拉平，像拍照說一一樣",
+      "confusables": ["zy_23", "zy_24", "zy_28"],
+      "words": [
+        { "word": "衣服", "zhuyin": "ㄧ ㄈㄨˊ", "emoji": "👕", "image": "./assets/words/zy_22_1.svg" },
+        { "word": "椅子", "zhuyin": "ㄧˇ ㄗ˙", "emoji": "🪑", "image": "./assets/words/zy_22_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_23",
+      "symbol": "ㄨ",
+      "type": "medial",
+      "level": 1,
+      "tts_hint": "屋",
+      "mouth_tip": "嘴唇嘟得圓圓小小，像火車嗚嗚叫",
+      "confusables": ["zy_24", "zy_22", "zy_26"],
+      "words": [
+        { "word": "烏龜", "zhuyin": "ㄨ ㄍㄨㄟ", "emoji": "🐢", "image": "./assets/words/zy_23_1.svg" },
+        { "word": "屋子", "zhuyin": "ㄨ ㄗ˙", "emoji": "🏠", "image": "./assets/words/zy_23_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_24",
+      "symbol": "ㄩ",
+      "type": "medial",
+      "level": 2,
+      "tts_hint": "迂",
+      "mouth_tip": "嘴唇嘟成小圓圈，舌頭往前發出魚的音",
+      "confusables": ["zy_23", "zy_22", "zy_26"],
+      "words": [
+        { "word": "魚兒", "zhuyin": "ㄩˊ ㄦˊ", "emoji": "🐟", "image": "./assets/words/zy_24_1.svg" },
+        { "word": "雨傘", "zhuyin": "ㄩˇ ㄙㄢˇ", "emoji": "☂️", "image": "./assets/words/zy_24_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_25",
+      "symbol": "ㄚ",
+      "type": "final",
+      "level": 1,
+      "tts_hint": "啊",
+      "mouth_tip": "嘴巴張得大大的，像看醫生說啊",
+      "confusables": ["zy_26", "zy_27", "zy_29"],
+      "words": [
+        { "word": "鴨子", "zhuyin": "ㄧㄚ ㄗ˙", "emoji": "🦆", "image": "./assets/words/zy_25_1.svg" },
+        { "word": "阿姨", "zhuyin": "ㄚ ㄧˊ", "emoji": "👩", "image": "./assets/words/zy_25_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_26",
+      "symbol": "ㄛ",
+      "type": "final",
+      "level": 1,
+      "tts_hint": "喔",
+      "mouth_tip": "嘴唇圓圓的張開，像驚訝說喔",
+      "confusables": ["zy_27", "zy_25", "zy_23"],
+      "words": [
+        { "word": "喔喔雞", "zhuyin": "ㄛ ㄛ ㄐㄧ", "emoji": "🐓", "image": "./assets/words/zy_26_1.svg" },
+        { "word": "蘿蔔", "zhuyin": "ㄌㄨㄛˊ ㄅㄛ˙", "emoji": "🥕", "image": "./assets/words/zy_26_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_27",
+      "symbol": "ㄜ",
+      "type": "final",
+      "level": 1,
+      "tts_hint": "鵝",
+      "mouth_tip": "嘴巴半開不圓唇，放鬆發出鵝的音",
+      "confusables": ["zy_26", "zy_28", "zy_37"],
+      "words": [
+        { "word": "白鵝", "zhuyin": "ㄅㄞˊ ㄜˊ", "emoji": "🦢", "image": "./assets/words/zy_27_1.svg" },
+        { "word": "鱷魚", "zhuyin": "ㄜˋ ㄩˊ", "emoji": "🐊", "image": "./assets/words/zy_27_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_28",
+      "symbol": "ㄝ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "耶",
+      "mouth_tip": "嘴角往旁微拉、嘴巴半開，像說耶",
+      "confusables": ["zy_27", "zy_30", "zy_22"],
+      "words": [
+        { "word": "爺爺", "zhuyin": "ㄧㄝˊ ㄧㄝ˙", "emoji": "👴", "image": "./assets/words/zy_28_1.svg" },
+        { "word": "椰子", "zhuyin": "ㄧㄝˊ ㄗ˙", "emoji": "🥥", "image": "./assets/words/zy_28_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_29",
+      "symbol": "ㄞ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "哀",
+      "mouth_tip": "先張大嘴說ㄚ，再很快滑向微笑的ㄧ",
+      "confusables": ["zy_30", "zy_31", "zy_25"],
+      "words": [
+        { "word": "愛心", "zhuyin": "ㄞˋ ㄒㄧㄣ", "emoji": "❤️", "image": "./assets/words/zy_29_1.svg" },
+        { "word": "白菜", "zhuyin": "ㄅㄞˊ ㄘㄞˋ", "emoji": "🥬", "image": "./assets/words/zy_29_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_30",
+      "symbol": "ㄟ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "欸",
+      "mouth_tip": "從ㄝ輕輕滑向ㄧ，像打招呼說欸",
+      "confusables": ["zy_29", "zy_28", "zy_32"],
+      "words": [
+        { "word": "杯子", "zhuyin": "ㄅㄟ ㄗ˙", "emoji": "🥤", "image": "./assets/words/zy_30_1.svg" },
+        { "word": "飛鳥", "zhuyin": "ㄈㄟ ㄋㄧㄠˇ", "emoji": "🐦", "image": "./assets/words/zy_30_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_31",
+      "symbol": "ㄠ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "凹",
+      "mouth_tip": "先張大嘴ㄚ，再把嘴唇收圓滑向ㄨ",
+      "confusables": ["zy_32", "zy_29", "zy_25"],
+      "words": [
+        { "word": "小貓", "zhuyin": "ㄒㄧㄠˇ ㄇㄠ", "emoji": "🐱", "image": "./assets/words/zy_31_1.svg" },
+        { "word": "桃子", "zhuyin": "ㄊㄠˊ ㄗ˙", "emoji": "🍑", "image": "./assets/words/zy_31_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_32",
+      "symbol": "ㄡ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "歐",
+      "mouth_tip": "嘴唇圓圓的從ㄛ滑向更小的ㄨ",
+      "confusables": ["zy_31", "zy_26", "zy_30"],
+      "words": [
+        { "word": "海鷗", "zhuyin": "ㄏㄞˇ ㄡ", "emoji": "🕊️", "image": "./assets/words/zy_32_1.svg" },
+        { "word": "豆子", "zhuyin": "ㄉㄡˋ ㄗ˙", "emoji": "🫛", "image": "./assets/words/zy_32_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_33",
+      "symbol": "ㄢ",
+      "type": "final",
+      "level": 2,
+      "tts_hint": "安",
+      "mouth_tip": "先發ㄚ，再用舌尖頂住上牙齦收尾",
+      "confusables": ["zy_35", "zy_34", "zy_29"],
+      "words": [
+        { "word": "晚安", "zhuyin": "ㄨㄢˇ ㄢ", "emoji": "🌙", "image": "./assets/words/zy_33_1.svg" },
+        { "word": "飯糰", "zhuyin": "ㄈㄢˋ ㄊㄨㄢˊ", "emoji": "🍙", "image": "./assets/words/zy_33_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_34",
+      "symbol": "ㄣ",
+      "type": "final",
+      "level": 3,
+      "tts_hint": "恩",
+      "mouth_tip": "先發輕輕的ㄜ，再舌尖頂住上牙齦收鼻音",
+      "confusables": ["zy_36", "zy_33", "zy_27"],
+      "words": [
+        { "word": "門把", "zhuyin": "ㄇㄣˊ ㄅㄚˇ", "emoji": "🚪", "image": "./assets/words/zy_34_1.svg" },
+        { "word": "盆栽", "zhuyin": "ㄆㄣˊ ㄗㄞ", "emoji": "🪴", "image": "./assets/words/zy_34_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_35",
+      "symbol": "ㄤ",
+      "type": "final",
+      "level": 3,
+      "tts_hint": "昂",
+      "mouth_tip": "嘴巴張大發ㄚ，聲音往鼻腔後方共鳴",
+      "confusables": ["zy_33", "zy_36", "zy_31"],
+      "words": [
+        { "word": "湯圓", "zhuyin": "ㄊㄤ ㄩㄢˊ", "emoji": "🥣", "image": "./assets/words/zy_35_1.svg" },
+        { "word": "糖果", "zhuyin": "ㄊㄤˊ ㄍㄨㄛˇ", "emoji": "🍬", "image": "./assets/words/zy_35_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_36",
+      "symbol": "ㄥ",
+      "type": "final",
+      "level": 3,
+      "tts_hint": "亨",
+      "mouth_tip": "嘴微張發ㄜ，聲音往鼻腔後方共鳴",
+      "confusables": ["zy_34", "zy_35", "zy_27"],
+      "words": [
+        { "word": "風箏", "zhuyin": "ㄈㄥ ㄓㄥ", "emoji": "🪁", "image": "./assets/words/zy_36_1.svg" },
+        { "word": "蜜蜂", "zhuyin": "ㄇㄧˋ ㄈㄥ", "emoji": "🐝", "image": "./assets/words/zy_36_2.svg" }
+      ]
+    },
+    {
+      "id": "zy_37",
+      "symbol": "ㄦ",
+      "type": "final",
+      "level": 3,
+      "tts_hint": "兒",
+      "mouth_tip": "嘴巴微張，舌尖輕輕往後捲起來",
+      "confusables": ["zy_27", "zy_18", "zy_26"],
+      "words": [
+        { "word": "耳朵", "zhuyin": "ㄦˇ ㄉㄨㄛ˙", "emoji": "👂", "image": "./assets/words/zy_37_1.svg" },
+        { "word": "兒童", "zhuyin": "ㄦˊ ㄊㄨㄥˊ", "emoji": "🧒", "image": "./assets/words/zy_37_2.svg" }
+      ]
+    }
+  ],
+  "tones": [
+    {
+      "id": "tone_1",
+      "number": 1,
+      "name": "一聲",
+      "mark": "",
+      "shape": "flat",
+      "tip": "平平的往前走"
+    },
+    {
+      "id": "tone_2",
+      "number": 2,
+      "name": "二聲",
+      "mark": "ˊ",
+      "shape": "rising",
+      "tip": "往斜上爬坡"
+    },
+    {
+      "id": "tone_3",
+      "number": 3,
+      "name": "三聲",
+      "mark": "ˇ",
+      "shape": "dipping",
+      "tip": "先向下再向上 V 型彎"
+    },
+    {
+      "id": "tone_4",
+      "number": 4,
+      "name": "四聲",
+      "mark": "ˋ",
+      "shape": "falling",
+      "tip": "咻一下往下溜"
+    },
+    {
+      "id": "tone_5",
+      "number": 5,
+      "name": "輕聲",
+      "mark": "˙",
+      "shape": "dot",
+      "tip": "輕輕點一下小圓點"
+    }
+  ],
+  "tone_families": [
+    {
+      "id": "fam_ma",
+      "base": "ㄇㄚ",
+      "label": "ㄇㄚ 家族",
+      "items": [
+        { "toneId": "tone_1", "char": "媽", "zhuyin": "ㄇㄚ", "phrase": "媽媽的媽", "emoji": "👩" },
+        { "toneId": "tone_2", "char": "麻", "zhuyin": "ㄇㄚˊ", "phrase": "芝麻的麻", "emoji": "🌿" },
+        { "toneId": "tone_3", "char": "馬", "zhuyin": "ㄇㄚˇ", "phrase": "小馬的馬", "emoji": "🐴" },
+        { "toneId": "tone_4", "char": "罵", "zhuyin": "ㄇㄚˋ", "phrase": "責罵的罵", "emoji": "📢" },
+        { "toneId": "tone_5", "char": "嗎", "zhuyin": "˙ㄇㄚ", "phrase": "好嗎的嗎", "emoji": "❓" }
+      ]
+    },
+    {
+      "id": "fam_ba",
+      "base": "ㄅㄚ",
+      "label": "ㄅㄚ 家族",
+      "items": [
+        { "toneId": "tone_1", "char": "八", "zhuyin": "ㄅㄚ", "phrase": "數字八的八", "emoji": "8️⃣" },
+        { "toneId": "tone_2", "char": "拔", "zhuyin": "ㄅㄚˊ", "phrase": "拔蘿蔔的拔", "emoji": "🥕" },
+        { "toneId": "tone_3", "char": "把", "zhuyin": "ㄅㄚˇ", "phrase": "一把傘的把", "emoji": "☂️" },
+        { "toneId": "tone_4", "char": "爸", "zhuyin": "ㄅㄚˋ", "phrase": "爸爸的爸", "emoji": "👨" },
+        { "toneId": "tone_5", "char": "吧", "zhuyin": "˙ㄅㄚ", "phrase": "走吧的吧", "emoji": "💬" }
+      ]
+    },
+    {
+      "id": "fam_da",
+      "base": "ㄉㄚ",
+      "label": "ㄉㄚ 家族",
+      "items": [
+        { "toneId": "tone_1", "char": "搭", "zhuyin": "ㄉㄚ", "phrase": "搭公車的搭", "emoji": "🚌" },
+        { "toneId": "tone_2", "char": "達", "zhuyin": "ㄉㄚˊ", "phrase": "到達的達", "emoji": "🏁" },
+        { "toneId": "tone_3", "char": "打", "zhuyin": "ㄉㄚˇ", "phrase": "打鼓的打", "emoji": "🥁" },
+        { "toneId": "tone_4", "char": "大", "zhuyin": "ㄉㄚˋ", "phrase": "大象的大", "emoji": "🐘" },
+        { "toneId": "tone_5", "char": "答", "zhuyin": "˙ㄉㄚ", "phrase": "滴答的答", "emoji": "⏰" }
+      ]
+    }
+  ]
+}
