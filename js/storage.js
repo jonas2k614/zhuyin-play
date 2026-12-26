@@ -13,6 +13,7 @@ export function createDefaultState() {
       soundFx: true,
       cooldownMs: 700,
       useTtsFallback: true,
+      ttsVoiceName: '',
     },
     progress: {},
   };
@@ -46,6 +47,7 @@ export class ProgressStore {
     next.cooldownMs = Math.min(1500, Math.max(200, Number(next.cooldownMs) || 700));
     next.soundFx = Boolean(next.soundFx);
     next.useTtsFallback = Boolean(next.useTtsFallback);
+    next.ttsVoiceName = typeof next.ttsVoiceName === 'string' ? next.ttsVoiceName : '';
     this.state.settings = next;
     this.save();
     return next;

@@ -929,6 +929,17 @@ body {
   height: 24px;
 }
 
+.setting-select {
+  width: 100%;
+  padding: 10px 12px;
+  border-radius: var(--radius-md);
+  border: 3px solid var(--border-soft);
+  background: #FFFFFF;
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink-primary);
+}
+
 .backup-actions {
   display: flex;
   gap: 10px;

@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'zhuyin-play-v1';
+const CACHE_VERSION = 'zhuyin-play-v2';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const NETWORK_TIMEOUT_MS = 2000;
@@ -18,10 +18,17 @@ const CORE_PRECACHE_URLS = [
   './js/engine/particles.js',
 ];
 
+const ZHUYIN_CORE_AUDIO = Array.from({ length: 37 }, (_, i) => {
+  const num = String(i + 1).padStart(2, '0');
+  return `./assets/audio/zy_${num}.mp3`;
+});
+
 const ASSET_PRECACHE_URLS = [
   './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
+  './assets/audio/encourage_retry.mp3',
+  ...ZHUYIN_CORE_AUDIO,
 ];
 
 const ASSET_EXT_RE = /\.(svg|png|webp|mp3|ico)$/i;

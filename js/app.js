@@ -134,6 +134,7 @@ class ZhuyinPlayApp {
       cooldownVal: document.getElementById('cooldown-val'),
       settingSoundFx: document.getElementById('setting-sound-fx'),
       settingTtsFallback: document.getElementById('setting-tts-fallback'),
+      settingTtsVoice: document.getElementById('setting-tts-voice'),
       settingsUpdatedAt: document.getElementById('settings-updated-at'),
       btnExportJson: document.getElementById('btn-export-json'),
       inputImportJson: document.getElementById('input-import-json'),
@@ -254,7 +255,7 @@ class ZhuyinPlayApp {
       const q = this.toneRound[this.toneIndex];
       if (!q) return;
       this.audio.unlock();
-      this.audio.playToneItem(q.item);
+      this.audio.playToneItem(q.family, q.item);
     });
 
     // Round Complete Overlay
@@ -382,7 +383,7 @@ class ZhuyinPlayApp {
     this.el.exploreMouthTip.textContent = sym.mouth_tip;
 
     this.el.exploreWordsRow.innerHTML = '';
-    sym.words.forEach((w) => {
+    sym.words.forEach((w, wordIdx) => {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'word-card';
@@ -416,7 +417,7 @@ class ZhuyinPlayApp {
         if (this.isCoolingDown) return;
         this.audio.unlock();
         this.audio.playTap();
-        this.audio.playExploreWord(sym, w);
+        this.audio.playExploreWord(sym, w, wordIdx);
       });
       this.el.exploreWordsRow.appendChild(btn);
     });
@@ -558,7 +559,7 @@ class ZhuyinPlayApp {
 
     setTimeout(() => {
       if (this.currentView === 'tone' && this.toneRound[this.toneIndex] === q) {
-        this.audio.playToneItem(q.item);
+        this.audio.playToneItem(q.family, q.item);
       }
     }, 240);
   }
@@ -610,7 +611,7 @@ class ZhuyinPlayApp {
       this.el.toneTargetWord.textContent = '再聽一次聲調喔！';
       this.audio.playEncourageRetry().then(() => {
         if (this.currentView === 'tone' && !this.toneSolvedCurrent) {
-          setTimeout(() => this.audio.playToneItem(question.item), 260);
+          setTimeout(() => this.audio.playToneItem(question.family, question.item), 260);
         }
       });
     }
@@ -716,6 +717,18 @@ class ZhuyinPlayApp {
     this.el.cooldownVal.textContent = `${state.settings.cooldownMs} ms`;
     this.el.settingSoundFx.checked = state.settings.soundFx;
     this.el.settingTtsFallback.checked = state.settings.useTtsFallback;
+
+    // Populate available Chinese Web Speech voices as fallback option
+    const voices = this.audio.getAvailableChineseVoices();
+    this.el.settingTtsVoice.innerHTML = '<option value="">自動選擇台灣國語（預設）</option>';
+    voices.forEach((v) => {
+      const opt = document.createElement('option');
+      opt.value = v.name;
+      opt.textContent = `${v.name} (${v.lang})`;
+      this.el.settingTtsVoice.appendChild(opt);
+    });
+    this.el.settingTtsVoice.value = state.settings.ttsVoiceName || '';
+
     this.el.settingsUpdatedAt.textContent = `最後更新：${new Date(state.updatedAt).toLocaleString('zh-TW')}`;
     this.el.importPreviewBox.classList.add('hidden');
     this.pendingImport = null;
@@ -761,6 +774,10 @@ class ZhuyinPlayApp {
 
     this.el.settingTtsFallback.addEventListener('change', () => {
       this.store.updateSettings({ useTtsFallback: this.el.settingTtsFallback.checked });
+    });
+
+    this.el.settingTtsVoice.addEventListener('change', () => {
+      this.store.updateSettings({ ttsVoiceName: this.el.settingTtsVoice.value });
     });
 
     // Export JSON

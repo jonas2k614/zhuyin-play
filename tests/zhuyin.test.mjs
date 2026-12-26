@@ -129,3 +129,28 @@ test('generateMathChallenge returns valid arithmetic challenge', () => {
   assert.equal(m.answer, m.a + m.b);
   assert.match(m.prompt, /^\d+ \+ \d+ = \?$/);
 });
+
+test('all 127 hybrid audio MP3 files exist and are non-empty', () => {
+  const audioDir = path.resolve(__dirname, '../assets/audio');
+  const expectedFiles = ['encourage_retry.mp3'];
+
+  for (const sym of db.symbols) {
+    expectedFiles.push(`${sym.id}.mp3`);
+    sym.words.forEach((_, idx) => {
+      expectedFiles.push(`${sym.id}_w${idx + 1}.mp3`);
+    });
+  }
+  for (const fam of db.tone_families) {
+    for (const item of fam.items) {
+      expectedFiles.push(`${fam.id}_${item.toneId}.mp3`);
+    }
+  }
+
+  assert.equal(expectedFiles.length, 127);
+  for (const file of expectedFiles) {
+    const fullPath = path.join(audioDir, file);
+    assert.ok(fs.existsSync(fullPath), `Missing audio file: ${file}`);
+    assert.ok(fs.statSync(fullPath).size > 500, `Audio file too small: ${file}`);
+  }
+});
+

@@ -31,6 +31,11 @@ python3 -m http.server 8765
 node --test tests/zhuyin.test.mjs
 ```
 
-## 授權條款
+## 音源與授權條款
 
-MIT License
+- **程式碼授權**：MIT License
+- **37 個標準注音單音（`assets/audio/zy_01.mp3`～`zy_37.mp3`）**：
+  - 2017 © 教育部，《國語注音符號手冊》開放部件。
+  - 依「[創用 CC 姓名標示 4.0 國際版本（CC BY 4.0）](https://creativecommons.org/licenses/by/4.0/deed.zh_TW)」授權條款提供。
+- **例詞與聲調短音檔**：以台灣國語 Neural TTS（`zh-TW-HsiaoChenNeural`）預先生成為靜態 `.mp3` 離線播放，並保留瀏覽器 Web Speech API 與家長設定聲線選擇器作為備援。
+

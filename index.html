@@ -223,6 +223,10 @@
             <span>語音降級備援（Web Speech 國語朗讀）</span>
             <input id="setting-tts-fallback" type="checkbox" checked />
           </label>
+          <label class="setting-label" for="setting-tts-voice">備援語音聲線（僅缺音檔時使用）</label>
+          <select id="setting-tts-voice" class="setting-select">
+            <option value="">自動選擇台灣國語（預設）</option>
+          </select>
         </div>
 
         <div class="setting-group backup-group">
@@ -246,6 +250,9 @@
 
         <div class="setting-group danger-group">
           <button id="btn-reset-progress" class="btn-danger" type="button">🗑️ 重置所有學習紀錄</button>
+          <p class="setting-meta">
+            標準注音單音來源：2017 © 教育部《國語注音符號手冊》開放部件（創用 CC 姓名標示 4.0 國際版）。
+          </p>
         </div>
       </div>
     </div>
