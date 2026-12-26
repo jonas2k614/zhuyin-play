@@ -684,9 +684,8 @@ body {
 }
 
 .tone-svg {
-  width: 100%;
-  max-width: 140px;
-  height: 46px;
+  width: 72px;
+  height: 50px;
   overflow: visible;
 }
 
@@ -1245,7 +1244,8 @@ body {
   }
 
   .tone-svg {
-    height: 36px;
+    width: 58px;
+    height: 40px;
   }
 
   .tone-track-label {

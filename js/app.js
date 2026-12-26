@@ -21,11 +21,11 @@ const LEVEL_SHORT_LABELS = {
 };
 
 const TONE_SVG_PATHS = {
-  flat: { d: 'M 14 24 L 126 24', color: '#54A0FF' },
-  rising: { d: 'M 16 36 L 124 10', color: '#2ECC71' },
-  dipping: { d: 'M 14 18 L 68 38 L 126 12', color: '#FF9F43' },
-  falling: { d: 'M 16 10 L 124 36', color: '#FF6B6B' },
-  dot: { d: 'M 70 24 L 70.1 24', color: '#9B59B6', isDot: true },
+  flat: { d: 'M 16 28 L 64 28', color: '#54A0FF' },
+  rising: { d: 'M 20 44 L 60 12', color: '#2ECC71' },
+  dipping: { d: 'M 16 18 L 40 44 L 64 16', color: '#FF9F43' },
+  falling: { d: 'M 20 12 L 60 44', color: '#FF6B6B' },
+  dot: { d: 'M 40 28 L 40.1 28', color: '#9B59B6', isDot: true },
 };
 
 class ZhuyinPlayApp {
@@ -587,13 +587,13 @@ class ZhuyinPlayApp {
       btn.dataset.toneId = tone.id;
 
       const svgHtml = spec.isDot
-        ? `<svg class="tone-svg" viewBox="0 0 140 48" aria-hidden="true">
-             <circle cx="70" cy="24" r="10" fill="${spec.color}" />
-             <text class="rider-star" x="70" y="29" text-anchor="middle" font-size="18">⭐</text>
+        ? `<svg class="tone-svg" viewBox="0 0 80 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
+             <circle cx="40" cy="28" r="6.5" fill="${spec.color}" />
+             <text class="rider-star" x="40" y="28" text-anchor="middle" dominant-baseline="central" font-size="18">⭐</text>
            </svg>`
-        : `<svg class="tone-svg" viewBox="0 0 140 48" aria-hidden="true">
+        : `<svg class="tone-svg" viewBox="0 0 80 56" preserveAspectRatio="xMidYMid meet" aria-hidden="true">
              <path id="path-${tone.id}" d="${spec.d}" fill="none" stroke="${spec.color}" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" />
-             <text class="rider-star" font-size="22" text-anchor="middle" dominant-baseline="central">
+             <text class="rider-star" font-size="20" text-anchor="middle" dominant-baseline="central">
                ⭐
                <animateMotion dur="0.75s" repeatCount="1" fill="freeze">
                  <mpath href="#path-${tone.id}" />
