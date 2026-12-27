@@ -3,14 +3,14 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
-  <meta name="theme-color" content="#FF9F43" />
+  <meta name="theme-color" content="#4DC9F6" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="default" />
   <meta name="apple-mobile-web-app-title" content="注音小樂園" />
   <meta name="description" content="專為 4 至 6 歲學前幼兒設計的純前端離線 PWA 注音學習遊戲" />
   <title>注音符號小樂園</title>
   <link rel="manifest" href="./manifest.json" />
-  <link rel="icon" type="image/svg+xml" href="./assets/icons/icon.svg" />
+  <link rel="icon" type="image/png" href="./assets/icons/icon-192.png" />
   <link rel="apple-touch-icon" href="./assets/icons/icon-192.png" />
   <link rel="stylesheet" href="./style.css" />
 </head>
@@ -54,7 +54,9 @@
       <!-- 1. Home View -->
       <section id="view-home" class="view view-home active" aria-label="主選單">
         <div class="home-hero">
-          <div class="home-logo" aria-hidden="true">ㄅㄆㄇ</div>
+          <div class="home-logo-wrap" aria-hidden="true">
+            <img src="./assets/icons/icon-192.png" class="home-logo-img" alt="" width="88" height="88" />
+          </div>
           <h1 class="home-title">注音符號小樂園</h1>
           <p class="home-subtitle">點一點、聽一聽，一起快樂玩注音！</p>
         </div>

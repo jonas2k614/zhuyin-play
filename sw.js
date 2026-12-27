@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'zhuyin-play-v4';
+const CACHE_VERSION = 'zhuyin-play-v5';
 const CORE_CACHE = `${CACHE_VERSION}-core`;
 const ASSET_CACHE = `${CACHE_VERSION}-assets`;
 const NETWORK_TIMEOUT_MS = 2000;
@@ -24,7 +24,6 @@ const ZHUYIN_CORE_AUDIO = Array.from({ length: 37 }, (_, i) => {
 });
 
 const ASSET_PRECACHE_URLS = [
-  './assets/icons/icon.svg',
   './assets/icons/icon-192.png',
   './assets/icons/icon-512.png',
   './assets/audio/encourage_retry.mp3',
